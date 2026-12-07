@@ -3,57 +3,394 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brabam Partap Sawal (Wixtious) — Official Website</title>
+  <title>Brabam Partap Sawal (Wixtious) — Physics, Mathematics, Philosophy & Chess</title>
+  
+  <!-- Google Search Console Verification (DO NOT REMOVE) -->
   <meta name="google-site-verification" content="c6KEwZf6bgKSazapBudyquIW5r9KP6phSWSA3WWsD-c" />
-  <meta name="description" content="Official website of Brabam Partap Sawal (aka Wixtious). Follow @Wixtious on social media." />
+  
+  <meta name="description" content="Official hub of Brabam Partap Sawal (aka Wixtious). Explore visual animations in Physics, Mathematics, Philosophy, and Chess." />
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      padding: 0;
+    }
+    body {
       background-color: #0f1115;
       color: #f3f4f6;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 24px;
-      box-sizing: border-box;
+      line-height: 1.65;
+      padding: 32px 20px;
     }
-    .card {
-      max-width: 560px;
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    /* Animated mathematical grid background */
+    #math-grid-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    /* Hero Card */
+    .hero {
       background-color: #181b22;
       border: 1px solid #262a35;
       border-radius: 16px;
       padding: 36px 32px;
+      margin-bottom: 24px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
     h1 {
-      font-size: 1.75rem;
+      font-size: 1.9rem;
       line-height: 1.3;
-      margin: 0 0 20px 0;
       color: #ffffff;
-    }
-    p {
-      font-size: 1.1rem;
-      line-height: 1.65;
-      color: #d1d5db;
-      margin: 0 0 12px 0;
-    }
-    p:last-child {
-      margin-bottom: 0;
+      margin-bottom: 12px;
     }
     .handle {
       color: #3b82f6;
       font-weight: 700;
     }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+    .bio {
+      color: #d1d5db;
+      font-size: 1.02rem;
+    }
+    /* Section Headings */
+    h2 {
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin: 32px 0 16px 0;
+    }
+    /* 4 Pillars Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .pillar-card {
+      background-color: #181b22;
+      border: 1px solid #262a35;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .pillar-card h3 {
+      color: #3b82f6;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    .pillar-card p {
+      color: #d1d5db;
+      font-size: 0.96rem;
+    }
+    /* Social Links */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #181b22;
+      color: #f3f4f6;
+      text-decoration: none;
+      border: 1px solid #262a35;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .btn:hover {
+      border-color: #3b82f6;
+      background-color: #1f2430;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Hi, I'm Brabam Partap Sawal (aka Wixtious)</h1>
-    <p>sorry about that but this page is currently under development.</p>
-    <p>But you can follow me on social medias</p>
-    <p>My username is <span class="handle">@Wixtious</span> everywhere.</p>
+  <!-- Animated mathematical grid background -->
+  <canvas id="math-grid-bg" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <!-- SECTION 1: HERO & BIO -->
+    <header class="hero">
+      <h1>Hi, I'm Brabam Partap Sawal (<span class="handle">aka Wixtious</span>)</h1>
+      <p class="subtitle">Physics Undergraduate • Visual Math & Science Creator • Thinker</p>
+      <p class="bio">
+        Welcome to my official corner of the internet. I create mathematical animations and visual explanations exploring how the universe works—bridging theoretical physics, pure mathematics, foundational philosophy, and strategic chess.
+      </p>
+    </header>
+
+    <!-- SECTION 2: CORE INTERESTS -->
+    <h2>Core Explorations</h2>
+    <div class="grid">
+      <article class="pillar-card">
+        <h3>Physics</h3>
+        <p>Visualizing complex physical phenomena—from Einstein's General Relativity and curved spacetime to quantum mechanics, wavefunctions, and particle physics.</p>
+      </article>
+      <article class="pillar-card">
+        <h3>Mathematics</h3>
+        <p>Turning abstract equations into intuitive visual proofs using Python and Manim, covering calculus paradoxes like Gabriel's Horn, geometry, and number theory.</p>
+      </article>
+      <article class="pillar-card">
+        <h3>Philosophy</h3>
+        <p>Examining first-principles reasoning, epistemology, logic, and the deep philosophical questions behind science, consciousness, and reality.</p>
+      </article>
+      <article class="pillar-card">
+        <h3>Chess</h3>
+        <p>Studying positional strategy, tactical calculation, and endgame theory. Challenge me to a game anytime on Lichess or Chess.com.</p>
+      </article>
+    </div>
+
+    <!-- SECTION 3: SOCIAL & CHESS PROFILES -->
+    <h2>Connect with <span class="handle">@Wixtious</span></h2>
+    <div class="links">
+      <a class="btn" href="https://youtube.com/@wixtious" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn" href="https://instagram.com/wixtious" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" href="https://facebook.com/wixtious" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://linkedin.com/company/wixtious" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/wixtious" target="_blank" rel="noopener">X (Twitter)</a>
+      <a class="btn" href="https://bsky.app/profile/wixtious.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+      <a class="btn" href="https://patreon.com/wixtious" target="_blank" rel="noopener">Patreon</a>
+      <a class="btn" href="https://chess.com/member/wixtious" target="_blank" rel="noopener">Chess.com</a>
+      <a class="btn" href="https://lichess.org/@/Wixtious" target="_blank" rel="noopener">Lichess</a>
+      <a class="btn" href="https://github.com/wixtious" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linktr.ee/wixtious" target="_blank" rel="noopener">Linktree</a>
+      <a class="btn" href="https://snapchat.com/add/wixtious" target="_blank" rel="noopener">Snapchat</a>
+      <a class="btn" href="https://twitch.tv/wixtious" target="_blank" rel="noopener">Twitch</a>
+      <a class="btn" href="https://tiktok.com/@wixtious" target="_blank" rel="noopener">TikTok</a>
+    </div>
+
+    <footer>
+      <p>© 2026 Brabam Partap Sawal. Built piece by piece.</p>
+    </footer>
   </div>
+
+  <script>
+    /* ============================================================
+       Animated mathematical grid background
+       - Two drifting grid layers (parallax depth)
+       - Pulsing glow nodes locked to grid intersections
+       - Floating math symbols drifting upward
+       - Subtle mouse parallax + readability vignette
+       - Honors prefers-reduced-motion; pauses in hidden tabs
+       ============================================================ */
+    (function () {
+      var canvas = document.getElementById('math-grid-bg');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var w = 0, h = 0, dpr = 1;
+      var raf = null, last = 0, t = 0;
+
+      /* --- Mouse parallax (smoothed) --- */
+      var mx = 0.5, my = 0.5, cmx = 0.5, cmy = 0.5;
+
+      /* --- Floating math symbols --- */
+      var SYMBOLS = ['π', '∑', '∫', '∞', '√', 'φ', 'λ', 'ψ', 'Δ', '∂', 'θ', 'ω',
+                     'α', 'β', 'γ', '∇', '≈', '≠', '±', 'ℏ', 'μ', 'Ω', 'e', 'i'];
+      var floats = [];
+
+      function initFloats() {
+        floats = [];
+        var count = Math.max(16, Math.min(36, Math.round((w * h) / 70000)));
+        for (var i = 0; i < count; i++) {
+          floats.push({
+            ch: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: 11 + Math.random() * 20,
+            speed: 5 + Math.random() * 13,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.15 + Math.random() * 0.4,
+            alpha: 0.05 + Math.random() * 0.085
+          });
+        }
+      }
+
+      /* --- Deterministic hash so glow nodes stay glued to
+             their grid intersections as the grid drifts --- */
+      function hash(i, j) {
+        var n = (i * 374761393 + j * 668265263) | 0;
+        n = ((n ^ (n >> 13)) * 1274126177) | 0;
+        return (((n ^ (n >> 16)) >>> 0) % 1000) / 1000;
+      }
+
+      function drawGrid(ox, oy, spacing, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        var x0 = ox % spacing;
+        if (x0 > 0) x0 -= spacing;
+        var y0 = oy % spacing;
+        if (y0 > 0) y0 -= spacing;
+        for (var x = x0; x <= w; x += spacing) {
+          ctx.moveTo(Math.round(x) + 0.5, 0);
+          ctx.lineTo(Math.round(x) + 0.5, h);
+        }
+        for (var y = y0; y <= h; y += spacing) {
+          ctx.moveTo(0, Math.round(y) + 0.5);
+          ctx.lineTo(w, Math.round(y) + 0.5);
+        }
+        ctx.stroke();
+      }
+
+      function drawNodes(ox, oy, spacing, time) {
+        var iMin = Math.floor(-ox / spacing) - 1;
+        var iMax = Math.ceil((w - ox) / spacing) + 1;
+        var jMin = Math.floor(-oy / spacing) - 1;
+        var jMax = Math.ceil((h - oy) / spacing) + 1;
+        for (var i = iMin; i <= iMax; i++) {
+          for (var j = jMin; j <= jMax; j++) {
+            var r = hash(i, j);
+            if (r < 0.93) continue;
+            var x = i * spacing + ox;
+            var y = j * spacing + oy;
+            var pulse = 0.55 + 0.45 * Math.sin(time * 1.6 + r * 40);
+            var a = (0.12 + 0.32 * (r - 0.93) / 0.07) * pulse;
+            /* soft glow halo */
+            ctx.fillStyle = 'rgba(96,165,250,' + (a * 0.26).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(x, y, 7, 0, Math.PI * 2);
+            ctx.fill();
+            /* bright core */
+            ctx.fillStyle = 'rgba(147,197,253,' + a.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function drawVignette() {
+        var g = ctx.createRadialGradient(
+          w / 2, h / 2, Math.min(w, h) * 0.12,
+          w / 2, h / 2, Math.max(w, h) * 0.78
+        );
+        g.addColorStop(0, 'rgba(15,17,21,0.78)');
+        g.addColorStop(0.5, 'rgba(15,17,21,0.42)');
+        g.addColorStop(1, 'rgba(15,17,21,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      function drawFloats(dt) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (var k = 0; k < floats.length; k++) {
+          var f = floats[k];
+          if (dt > 0) {
+            f.y -= f.speed * dt;
+            if (f.y < -40) {
+              f.y = h + 40;
+              f.x = Math.random() * w;
+            }
+          }
+          var sx = f.x + Math.sin(t * f.swaySpeed + f.sway) * 12 + (cmx - 0.5) * 9;
+          ctx.font = f.size + 'px "Cambria Math", "Segoe UI Symbol", "Apple Symbols", serif';
+          ctx.fillStyle = 'rgba(147,197,253,' + f.alpha.toFixed(3) + ')';
+          ctx.fillText(f.ch, sx, f.y);
+        }
+      }
+
+      function drawFrame(dt) {
+        t += dt;
+        /* smooth mouse follow */
+        cmx += (mx - cmx) * 0.06;
+        cmy += (my - cmy) * 0.06;
+        var px = (cmx - 0.5) * 26;
+        var py = (cmy - 0.5) * 26;
+
+        ctx.clearRect(0, 0, w, h);
+
+        /* far grid layer (slow drift, deeper parallax) */
+        drawGrid(t * 2.2 + px * 0.5, t * 1.4 + py * 0.5, 110, 'rgba(59,130,246,0.05)');
+
+        /* near grid layer + pulsing glow nodes */
+        var ox = t * 5 + px;
+        var oy = t * 3.2 + py;
+        drawGrid(ox, oy, 55, 'rgba(59,130,246,0.085)');
+        drawNodes(ox, oy, 55, t);
+
+        /* darken the center so text stays readable */
+        drawVignette();
+
+        /* floating math symbols on top */
+        drawFloats(dt);
+      }
+
+      function loop(now) {
+        if (!last) last = now;
+        var dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        drawFrame(dt);
+        raf = requestAnimationFrame(loop);
+      }
+
+      function start() {
+        if (raf === null && !reduceMotion) {
+          last = 0;
+          raf = requestAnimationFrame(loop);
+        }
+      }
+
+      function stop() {
+        if (raf !== null) {
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initFloats();
+        drawFrame(0);
+      }
+
+      window.addEventListener('resize', resize);
+
+      if (!reduceMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('mousemove', function (e) {
+          mx = e.clientX / Math.max(w, 1);
+          my = e.clientY / Math.max(h, 1);
+        }, { passive: true });
+      }
+
+      /* pause animation when the tab is hidden */
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stop();
+        } else {
+          start();
+        }
+      });
+
+      resize();
+      start();
+    })();
+  </script>
 </body>
 </html>
