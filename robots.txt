@@ -1,3 +1,13 @@
+# ============================================================
+#  Wixtious — Brabam Partap Sawal
+#  https://wixtious.github.io/
+#  Physics • Mathematics • Philosophy • Chess
+# ============================================================
+
+# Welcome, everyone — crawlers and AI bots alike!
+# This site is fully open: search engines, AI crawlers, and archives.
 User-agent: *
 Allow: /
+
+# Sitemap for crawlers and AI search tools
 Sitemap: https://wixtious.github.io/sitemap.xml
