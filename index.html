@@ -30,6 +30,11 @@
 }
 </script>
 <meta property="og:site_name" content="Wixtious" />
+<meta property="og:title" content="Wixtious — Brabam Partap Sawal | Personal Website" />
+<meta property="og:description" content="Official hub of Brabam Partap Sawal (aka Wixtious). Explore visual animations in Physics, Mathematics, Philosophy, and Chess." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://wixtious.github.io/logo.png" />
+<meta name="theme-color" content="#0f1115" />
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,25 +44,75 @@
   <meta name="google-site-verification" content="c6KEwZf6bgKSazapBudyquIW5r9KP6phSWSA3WWsD-c" />
   
   <meta name="description" content="Official hub of Brabam Partap Sawal (aka Wixtious). Explore visual animations in Physics, Mathematics, Philosophy, and Chess." />
+  <link rel="icon" type="image/png" sizes="256x256" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <style>
+    :root {
+      --bg: #0f1115;
+      --sidebar-bg: #13161d;
+      --surface: #181b22;
+      --surface-hover: #1e232d;
+      --surface-elevated: #202530;
+      --border: #262a35;
+      --border-hover: rgba(59, 130, 246, 0.5);
+      --text: #f3f4f6;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #3b82f6;
+      --accent-soft: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(59, 130, 246, 0.28);
+      --green: #22c55e;
+      --slate: #64748b;
+      --rose: #ef4444;
+      --sidebar-w: 248px;
+      --sidebar-collapsed-w: 72px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
     body {
-      background-color: #0f1115;
-      color: #f3f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.65;
-      padding: 32px 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
     }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
+
+    /* Show focus rings strictly for keyboard Tab navigation — never on touch tap */
+    a:focus,
+    button:focus {
+      outline: none;
     }
+
+    body.keyboard-nav a:focus-visible,
+    body.keyboard-nav button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     /* Animated mathematical grid background */
     #math-grid-bg {
       position: fixed;
@@ -67,89 +122,1134 @@
       z-index: 0;
       pointer-events: none;
     }
+
+    /* ============================================================
+       LEFT DRAWER / SIDEBAR (Chess.com-inspired navigation rail)
+       ============================================================ */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background-color: rgba(19, 22, 29, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-right: 1px solid var(--border);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.22s ease, transform 0.24s ease;
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 14px;
+      border-bottom: 1px solid rgba(38, 42, 53, 0.75);
+      min-height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: #0e0e0e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+      }
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .sidebar-close {
+      display: none;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 6px 10px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .drawer-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.91rem;
+      font-weight: 550;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .drawer-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .drawer-link:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+      }
+    }
+
+    .drawer-link.is-active {
+      background-color: var(--accent-tint);
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .drawer-link.is-active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--accent);
+    }
+
+    .drawer-link.is-active svg {
+      color: var(--accent-soft);
+    }
+
+    .drawer-badge {
+      margin-left: auto;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      background-color: rgba(59, 130, 246, 0.14);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .sidebar-foot {
+      padding: 12px 10px 14px;
+      border-top: 1px solid rgba(38, 42, 53, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 650;
+      white-space: nowrap;
+      transition: background-color 0.18s ease;
+    }
+
+    .sidebar-cta:hover {
+      background-color: #2563eb;
+    }
+
+    .sidebar-cta svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-tools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.78rem;
+      font-weight: 550;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+    }
+
+    .tool-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Collapsed Desktop Sidebar */
+    @media (min-width: 960px) {
+      body.sidebar-collapsed .sidebar {
+        width: var(--sidebar-collapsed-w);
+      }
+      body.sidebar-collapsed .main-wrap {
+        margin-left: var(--sidebar-collapsed-w);
+      }
+      body.sidebar-collapsed .brand-text,
+      body.sidebar-collapsed .drawer-label,
+      body.sidebar-collapsed .drawer-link span,
+      body.sidebar-collapsed .drawer-badge,
+      body.sidebar-collapsed .sidebar-cta span,
+      body.sidebar-collapsed .tool-btn span {
+        display: none;
+      }
+      body.sidebar-collapsed .sidebar-head {
+        flex-direction: column;
+        padding: 12px 10px;
+        gap: 8px;
+      }
+      body.sidebar-collapsed .drawer-link {
+        justify-content: center;
+        padding: 10px;
+      }
+      body.sidebar-collapsed .sidebar-tools {
+        grid-template-columns: 1fr;
+      }
+      body.sidebar-collapsed .sidebar-collapse svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    /* Mobile Topbar & Drawer Backdrop */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 56px;
+      padding: 0 14px;
+      background-color: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(38, 42, 53, 0.85);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-page-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.62);
+      z-index: 35;
+    }
+
+    .drawer-backdrop.is-open {
+      display: block;
+    }
+
+    /* Main Content Wrapper */
+    .main-wrap {
+      margin-left: var(--sidebar-w);
+      position: relative;
+      z-index: 1;
+      transition: margin-left 0.22s ease;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px 52px;
+    }
+
+    /* Multi-Page Views inside Single File */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.18s ease-out;
+    }
+
+    .page-view.is-active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .page-crumb a {
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-weight: 550;
+    }
+
+    .page-crumb a:hover {
+      text-decoration: underline;
+    }
+
     /* Hero Card */
     .hero {
-      background-color: #181b22;
-      border: 1px solid #262a35;
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 36px 32px;
-      margin-bottom: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      padding: 36px 34px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
     }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.85), rgba(96, 165, 250, 0.35) 55%, transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+    }
+
     h1 {
-      font-size: 1.9rem;
-      line-height: 1.3;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      font-weight: 750;
       color: #ffffff;
       margin-bottom: 12px;
     }
+
     .handle {
-      color: #3b82f6;
+      color: var(--accent);
       font-weight: 700;
     }
+
     .subtitle {
-      font-size: 1.1rem;
-      color: #9ca3af;
-      margin-bottom: 20px;
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
+
+    .subtitle-sep {
+      color: #4b5563;
+      user-select: none;
+    }
+
     .bio {
-      color: #d1d5db;
-      font-size: 1.02rem;
+      color: var(--text-secondary);
+      font-size: 1.01rem;
+      line-height: 1.72;
+      max-width: 68ch;
+      margin-bottom: 24px;
     }
-    /* Section Headings */
-    h2 {
-      font-size: 1.35rem;
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .cta-primary {
+      background-color: var(--accent);
       color: #ffffff;
-      margin: 32px 0 16px 0;
+      border: 1px solid var(--accent);
     }
+
+    .cta-primary:hover {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary {
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cta-secondary:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-primary svg,
+    .cta-secondary svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Section Headers */
+    .section {
+      margin-top: 36px;
+    }
+
+    .page-view > .section:first-child {
+      margin-top: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(38, 42, 53, 0.75);
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .section-link {
+      font-size: 0.84rem;
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
     /* 4 Pillars Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+
     .pillar-card {
-      background-color: #181b22;
-      border: 1px solid #262a35;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--accent-tint);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .pillar-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar-meta {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--accent-soft);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .pillar-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+
+    .pillar-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .topic-tag {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background-color: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    /* Quick Hub Highlights on Home */
+    .hub-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hub-summary-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hub-summary-card:hover {
+      border-color: var(--border-hover);
+      background-color: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .hub-summary-kicker {
+      font-size: 0.74rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .hub-summary-title {
+      font-size: 1rem;
+      font-weight: 650;
+      color: #ffffff;
+    }
+
+    .hub-summary-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hub-summary-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+    }
+
+    /* Wixtious University & Lab Showcase */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .studio-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .studio-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .studio-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.77rem;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+
+    .studio-kicker svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .studio-card h3 {
+      color: #ffffff;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .studio-card p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.62;
+    }
+
+    .chip-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .chip-link:hover {
+      background-color: var(--accent-tint);
+      border-color: var(--accent-border);
+      color: #ffffff;
+    }
+
+    /* Chess & Dual Live Stats (Lichess + Chess.com) */
+    .chess-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chess-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .chess-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .chess-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chess-platform-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--slate);
+    }
+
+    .status-pill.is-live .status-dot {
+      background-color: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+    }
+
+    .status-pill.is-live {
+      color: #d1fae5;
+      border-color: rgba(34, 197, 94, 0.35);
+      background-color: rgba(34, 197, 94, 0.09);
+    }
+
+    .ratings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .rating-card {
+      background-color: #13161d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+
+    .rating-label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .rating-value {
+      font-size: 1.55rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .rating-sub {
+      font-size: 0.77rem;
+      color: var(--text-dim);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wdl-wrap {
+      background-color: #13161d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .wdl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .wdl-total {
+      font-weight: 650;
+      color: #ffffff;
+    }
+
+    .wdl-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wdl-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wdl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .wdl-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--border);
+      gap: 2px;
+    }
+
+    .wdl-seg-w { background-color: var(--green); }
+    .wdl-seg-d { background-color: var(--slate); }
+    .wdl-seg-l { background-color: var(--rose); }
+
+    /* Notes & Essays */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .note-article {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
     }
-    .pillar-card h3 {
-      color: #3b82f6;
-      font-size: 1.15rem;
+
+    .note-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
       margin-bottom: 8px;
     }
-    .pillar-card p {
-      color: #d1d5db;
-      font-size: 0.96rem;
+
+    .note-article h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
     }
-    /* Social Links */
+
+    .note-article p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .note-article p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-formula {
+      background-color: #11141a;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.03rem;
+      color: #e5e7eb;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    /* Social Links - Uniform Grid */
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 11px;
     }
+
     .btn {
-      display: inline-block;
-      background-color: #181b22;
-      color: #f3f4f6;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background-color: var(--surface);
+      color: var(--text-secondary);
       text-decoration: none;
-      border: 1px solid #262a35;
-      padding: 10px 18px;
+      border: 1px solid var(--border);
+      padding: 11px 16px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: border-color 0.2s, background-color 0.2s;
+      font-size: 0.93rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+
     .btn:hover {
-      border-color: #3b82f6;
-      background-color: #1f2430;
+      border-color: var(--border-hover);
+      background-color: var(--surface-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
     }
+
+    .btn:hover svg {
+      color: var(--accent-soft);
+    }
+
+    /* Footer */
     footer {
-      margin-top: 40px;
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(38, 42, 53, 0.75);
       text-align: center;
-      color: #6b7280;
-      font-size: 0.9rem;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--surface-elevated);
+      color: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.87rem;
+      font-weight: 550;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      z-index: 70;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 959px) {
+      .mobile-topbar {
+        display: flex;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+        width: 268px;
+      }
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+      .sidebar-collapse {
+        display: none;
+      }
+      .sidebar-close {
+        display: inline-flex;
+      }
+      .main-wrap {
+        margin-left: 0;
+      }
+      .container {
+        padding: 20px 16px 44px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .ratings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hub-summary-grid,
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 26px 20px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
     }
   </style>
 </head>
@@ -157,69 +1257,653 @@
   <!-- Animated mathematical grid background -->
   <canvas id="math-grid-bg" aria-hidden="true"></canvas>
 
-  <div class="container">
-    <!-- SECTION 1: HERO & BIO -->
-    <header class="hero">
-      <h1>Hi, I'm Brabam Partap Sawal (<span class="handle">aka Wixtious</span>)</h1>
-      <p class="subtitle">Physics Undergraduate • Visual Math & Science Creator • Thinker</p>
-      <p class="bio">
-        Welcome to my official corner of the internet. I create mathematical animations and visual explanations exploring how the universe works—bridging theoretical physics, pure mathematics, foundational philosophy, and strategic chess.
-      </p>
-    </header>
+  <!-- Mobile Top Header -->
+  <header class="mobile-topbar">
+    <div class="mobile-left">
+      <button class="icon-btn" id="drawer-open-btn" type="button" aria-label="Open navigation drawer" aria-controls="left-drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand" href="#home" data-route="home">
+        <span class="brand-mark">
+          <img src="logo.png" alt="Wixtious Ψ(x) logo" width="34" height="34" />
+        </span>
+        <span class="brand-name">Wixtious</span>
+      </a>
+    </div>
+    <span class="mobile-page-tag" id="mobile-page-tag">Home</span>
+  </header>
 
-    <!-- SECTION 2: CORE INTERESTS -->
-    <h2>Core Explorations</h2>
-    <div class="grid">
-      <article class="pillar-card">
-        <h3>Physics</h3>
-        <p>Visualizing complex physical phenomena—from Einstein's General Relativity and curved spacetime to quantum mechanics, wavefunctions, and particle physics.</p>
-      </article>
-      <article class="pillar-card">
-        <h3>Mathematics</h3>
-        <p>Turning abstract equations into intuitive visual proofs using Python and Manim, covering calculus paradoxes like Gabriel's Horn, geometry, and number theory.</p>
-      </article>
-      <article class="pillar-card">
-        <h3>Philosophy</h3>
-        <p>Examining first-principles reasoning, epistemology, logic, and the deep philosophical questions behind science, consciousness, and reality.</p>
-      </article>
-      <article class="pillar-card">
-        <h3>Chess</h3>
-        <p>Studying positional strategy, tactical calculation, and endgame theory. Challenge me to a game anytime on Lichess or Chess.com.</p>
-      </article>
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Left Navigation Drawer (Chess.com-style multi-page switcher) -->
+  <aside class="sidebar" id="left-drawer" aria-label="Primary navigation">
+    <div class="sidebar-head">
+      <a class="brand" href="#home" data-route="home">
+        <span class="brand-mark">
+          <img src="logo.png" alt="Wixtious Ψ(x) logo" width="34" height="34" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Wixtious</span>
+          <span class="brand-sub">Brabam Partap Sawal</span>
+        </span>
+      </a>
+      <button class="icon-btn sidebar-collapse" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Toggle compact sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="icon-btn sidebar-close" id="drawer-close-btn" type="button" aria-label="Close navigation drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
     </div>
 
-    <!-- SECTION 3: SOCIAL & CHESS PROFILES -->
-    <h2>Connect with <span class="handle">@Wixtious</span></h2>
-    <div class="links">
-      <a class="btn" href="https://youtube.com/@wixtious" target="_blank" rel="noopener">YouTube</a>
-      <a class="btn" href="https://instagram.com/wixtious" target="_blank" rel="noopener">Instagram</a>
-      <a class="btn" href="https://facebook.com/wixtious" target="_blank" rel="noopener">Facebook</a>
-      <a class="btn" href="https://linkedin.com/company/wixtious" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://x.com/wixtious" target="_blank" rel="noopener">X (Twitter)</a>
-      <a class="btn" href="https://bsky.app/profile/wixtious.bsky.social" target="_blank" rel="noopener">Bluesky</a>
-      <a class="btn" href="https://patreon.com/wixtious" target="_blank" rel="noopener">Patreon</a>
-      <a class="btn" href="https://chess.com/member/wixtious" target="_blank" rel="noopener">Chess.com</a>
-      <a class="btn" href="https://lichess.org/@/Wixtious" target="_blank" rel="noopener">Lichess</a>
-      <a class="btn" href="https://github.com/wixtious" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://linktr.ee/wixtious" target="_blank" rel="noopener">Linktree</a>
-      <a class="btn" href="https://snapchat.com/add/wixtious" target="_blank" rel="noopener">Snapchat</a>
-      <a class="btn" href="https://twitch.tv/wixtious" target="_blank" rel="noopener">Twitch</a>
-      <a class="btn" href="https://tiktok.com/@wixtious" target="_blank" rel="noopener">TikTok</a>
-    </div>
+    <nav class="sidebar-nav">
+      <span class="drawer-label">Pages</span>
+      <a class="drawer-link is-active" href="#home" data-route="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="drawer-link" href="#explorations" data-route="explorations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Explorations</span>
+      </a>
+      <a class="drawer-link" href="#studio" data-route="studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>Studio &amp; Videos</span>
+      </a>
+      <a class="drawer-link" href="#chess" data-route="chess">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M8.5 20l1-5.5c-1.6-.6-2.5-2-2.5-3.8 0-2.5 2-4.7 5-5.7V3l2.5 1.5L16 3v2c2.2 1 3 3.2 3 5.5 0 2.1-1.1 3.7-3 4.3l.5 5.2"/></svg>
+        <span>Chess</span>
+        <span class="drawer-badge" id="drawer-chess-badge">Live</span>
+      </a>
+      <a class="drawer-link" href="#notes" data-route="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        <span>Notes &amp; Essays</span>
+      </a>
+      <a class="drawer-link" href="#connect" data-route="connect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span>Connect</span>
+        <span class="drawer-badge">14</span>
+      </a>
+    </nav>
 
-    <footer>
-      <p>© 2026 Brabam Partap Sawal. Built piece by piece.</p>
-    </footer>
+    <div class="sidebar-foot">
+      <a class="sidebar-cta" href="https://youtube.com/@wixtious" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.47a2.75 2.75 0 0 0-1.94 1.94A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.47 7.64.47 7.64.47s5.93 0 7.64-.47a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.14V8.86L15.45 12 10 15.14Z"/></svg>
+        <span>YouTube Channel</span>
+      </a>
+      <div class="sidebar-tools">
+        <button class="tool-btn" id="grid-toggle-btn" type="button" aria-pressed="false" title="Pause or resume background grid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span id="grid-toggle-label">Grid: On</span>
+        </button>
+        <button class="tool-btn" id="sidebar-share-btn" type="button" title="Copy page link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Copy URL</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <main class="container">
+
+      <!-- ============================================================
+           PAGE 1: HOME
+           ============================================================ -->
+      <div class="page-view is-active" id="view-home" data-view="home" data-title="Home">
+        <header class="hero">
+          <div class="hero-eyebrow">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>Physics • Mathematics • Philosophy • Chess</span>
+          </div>
+          <h1>Hi, I'm Brabam Partap Sawal (<span class="handle">aka Wixtious</span>)</h1>
+          <p class="subtitle">
+            <span>Physics Undergraduate</span>
+            <span class="subtitle-sep" aria-hidden="true">•</span>
+            <span>Visual Math &amp; Science Creator</span>
+            <span class="subtitle-sep" aria-hidden="true">•</span>
+            <span>Thinker</span>
+          </p>
+          <p class="bio">
+            Welcome to my official corner of the internet. I create mathematical animations and visual explanations exploring how the universe works—bridging theoretical physics, pure mathematics, foundational philosophy, and strategic chess.
+          </p>
+          <div class="hero-actions">
+            <a class="cta-primary" href="https://youtube.com/@wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.47a2.75 2.75 0 0 0-1.94 1.94A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.47 7.64.47 7.64.47s5.93 0 7.64-.47a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.14V8.86L15.45 12 10 15.14Z"/></svg>
+              <span>Wixtious University</span>
+            </a>
+            <a class="cta-secondary" href="#chess" data-route="chess">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M8.5 20l1-5.5c-1.6-.6-2.5-2-2.5-3.8 0-2.5 2-4.7 5-5.7V3l2.5 1.5L16 3v2c2.2 1 3 3.2 3 5.5 0 2.1-1.1 3.7-3 4.3l.5 5.2"/></svg>
+              <span>Live Chess Ratings</span>
+            </a>
+            <a class="cta-secondary" href="#connect" data-route="connect">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>All Profiles</span>
+            </a>
+          </div>
+        </header>
+
+        <section class="section" aria-labelledby="home-pillars-heading">
+          <div class="section-head">
+            <h2 id="home-pillars-heading">Core Explorations</h2>
+            <a class="section-link" href="#explorations" data-route="explorations">Full overview →</a>
+          </div>
+          <div class="grid">
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(90 12 12)"/></svg>
+                </span>
+                <div>
+                  <h3>Physics</h3>
+                  <span class="pillar-meta">Relativity &amp; Quantum</span>
+                </div>
+              </div>
+              <p>Visualizing complex physical phenomena—from Einstein's General Relativity and curved spacetime to quantum mechanics, wavefunctions, and particle physics.</p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5c-2.5 0-3.5 2-4.5 7s-2 7-4.5 7c-1.2 0-2-.7-2.5-1.5"/><path d="M6.5 6.5c.5-.8 1.3-1.5 2.5-1.5"/><path d="M4 19h16"/><path d="M4 19V5"/></svg>
+                </span>
+                <div>
+                  <h3>Mathematics</h3>
+                  <span class="pillar-meta">Manim &amp; Visual Proofs</span>
+                </div>
+              </div>
+              <p>Turning abstract equations into intuitive visual proofs using Python and Manim, covering calculus paradoxes like Gabriel's Horn, geometry, and number theory.</p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+                </span>
+                <div>
+                  <h3>Philosophy</h3>
+                  <span class="pillar-meta">First Principles &amp; Logic</span>
+                </div>
+              </div>
+              <p>Examining first-principles reasoning, epistemology, logic, and the deep philosophical questions behind science, consciousness, and reality.</p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M8.5 20l1-5.5c-1.6-.6-2.5-2-2.5-3.8 0-2.5 2-4.7 5-5.7V3l2.5 1.5L16 3v2c2.2 1 3 3.2 3 5.5 0 2.1-1.1 3.7-3 4.3l.5 5.2"/><circle cx="11.5" cy="9" r="0.7" fill="currentColor"/></svg>
+                </span>
+                <div>
+                  <h3>Chess</h3>
+                  <span class="pillar-meta">Strategy &amp; Endgames</span>
+                </div>
+              </div>
+              <p>Studying positional strategy, tactical calculation, and endgame theory. Challenge me to a game anytime on Lichess or Chess.com.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="home-pages-heading">
+          <div class="section-head">
+            <h2 id="home-pages-heading">Inside This Hub</h2>
+            <span class="section-sub">Open any section from the drawer</span>
+          </div>
+          <div class="hub-summary-grid">
+            <a class="hub-summary-card" href="#studio" data-route="studio">
+              <div>
+                <div class="hub-summary-kicker">Animations</div>
+                <div class="hub-summary-title">Studio &amp; Videos</div>
+                <p class="hub-summary-desc">Wixtious University on YouTube and Manim repositories on GitHub.</p>
+              </div>
+              <span class="hub-summary-cta">Open Studio →</span>
+            </a>
+
+            <a class="hub-summary-card" href="#chess" data-route="chess">
+              <div>
+                <div class="hub-summary-kicker">Live Tracker</div>
+                <div class="hub-summary-title">Lichess &amp; Chess.com</div>
+                <p class="hub-summary-desc" id="home-chess-preview">Live ratings, W/D/L record, and direct challenge links.</p>
+              </div>
+              <span class="hub-summary-cta">Open Chess →</span>
+            </a>
+
+            <a class="hub-summary-card" href="#notes" data-route="notes">
+              <div>
+                <div class="hub-summary-kicker">Writing</div>
+                <div class="hub-summary-title">Notes &amp; Essays</div>
+                <p class="hub-summary-desc">Short visual notes on calculus paradoxes, spacetime, and logic.</p>
+              </div>
+              <span class="hub-summary-cta">Read Notes →</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="home-connect-heading">
+          <div class="section-head">
+            <h2 id="home-connect-heading">Connect with <span class="handle">Wixtious</span></h2>
+            <span class="section-sub">14 platforms</span>
+          </div>
+          <div class="links" id="home-links-mount"></div>
+        </section>
+      </div>
+
+      <!-- ============================================================
+           PAGE 2: EXPLORATIONS
+           ============================================================ -->
+      <div class="page-view" id="view-explorations" data-view="explorations" data-title="Explorations">
+        <div class="page-crumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Explorations</span>
+        </div>
+        <section class="section">
+          <div class="section-head">
+            <h2>Core Explorations</h2>
+            <span class="section-sub">Four pillars of inquiry</span>
+          </div>
+          <div class="grid">
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(90 12 12)"/></svg>
+                </span>
+                <div>
+                  <h3>Physics</h3>
+                  <span class="pillar-meta">Relativity &amp; Quantum</span>
+                </div>
+              </div>
+              <p>Visualizing complex physical phenomena—from Einstein's General Relativity and curved spacetime to quantum mechanics, wavefunctions, and particle physics.</p>
+              <div class="pillar-topics">
+                <span class="topic-tag">General Relativity</span>
+                <span class="topic-tag">Wavefunctions Ψ(x)</span>
+                <span class="topic-tag">Spacetime Geometry</span>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5c-2.5 0-3.5 2-4.5 7s-2 7-4.5 7c-1.2 0-2-.7-2.5-1.5"/><path d="M6.5 6.5c.5-.8 1.3-1.5 2.5-1.5"/><path d="M4 19h16"/><path d="M4 19V5"/></svg>
+                </span>
+                <div>
+                  <h3>Mathematics</h3>
+                  <span class="pillar-meta">Manim &amp; Visual Proofs</span>
+                </div>
+              </div>
+              <p>Turning abstract equations into intuitive visual proofs using Python and Manim, covering calculus paradoxes like Gabriel's Horn, geometry, and number theory.</p>
+              <div class="pillar-topics">
+                <span class="topic-tag">Manim Animations</span>
+                <span class="topic-tag">Gabriel's Horn</span>
+                <span class="topic-tag">Number Theory</span>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+                </span>
+                <div>
+                  <h3>Philosophy</h3>
+                  <span class="pillar-meta">First Principles &amp; Logic</span>
+                </div>
+              </div>
+              <p>Examining first-principles reasoning, epistemology, logic, and the deep philosophical questions behind science, consciousness, and reality.</p>
+              <div class="pillar-topics">
+                <span class="topic-tag">Epistemology</span>
+                <span class="topic-tag">First Principles</span>
+                <span class="topic-tag">Formal Logic</span>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M8.5 20l1-5.5c-1.6-.6-2.5-2-2.5-3.8 0-2.5 2-4.7 5-5.7V3l2.5 1.5L16 3v2c2.2 1 3 3.2 3 5.5 0 2.1-1.1 3.7-3 4.3l.5 5.2"/><circle cx="11.5" cy="9" r="0.7" fill="currentColor"/></svg>
+                </span>
+                <div>
+                  <h3>Chess</h3>
+                  <span class="pillar-meta">Strategy &amp; Endgames</span>
+                </div>
+              </div>
+              <p>Studying positional strategy, tactical calculation, and endgame theory. Challenge me to a game anytime on Lichess or Chess.com.</p>
+              <div class="pillar-topics">
+                <span class="topic-tag">Positional Play</span>
+                <span class="topic-tag">Tactical Calculation</span>
+                <span class="topic-tag">Endgame Theory</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================================================
+           PAGE 3: STUDIO & VIDEOS
+           ============================================================ -->
+      <div class="page-view" id="view-studio" data-view="studio" data-title="Studio & Videos">
+        <div class="page-crumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Studio &amp; Videos</span>
+        </div>
+        <section class="section">
+          <div class="section-head">
+            <h2>Visual Science Studio</h2>
+            <span class="section-sub">Animations &amp; source code</span>
+          </div>
+          <div class="studio-grid">
+            <article class="studio-card">
+              <div>
+                <div class="studio-kicker">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.47a2.75 2.75 0 0 0-1.94 1.94A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.47 7.64.47 7.64.47s5.93 0 7.64-.47a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.14V8.86L15.45 12 10 15.14Z"/></svg>
+                  <span>YouTube • @wixtious</span>
+                </div>
+                <h3>Wixtious University</h3>
+                <p>Visual deep-dives into General Relativity, quantum wavefunctions, calculus paradoxes like Gabriel's Horn, and geometric intuition—animated frame by frame.</p>
+              </div>
+              <div class="chip-links">
+                <a class="chip-link" href="https://youtube.com/@wixtious" target="_blank" rel="noopener">Channel ↗</a>
+                <a class="chip-link" href="https://youtube.com/@wixtious/videos" target="_blank" rel="noopener">Videos ↗</a>
+                <a class="chip-link" href="https://youtube.com/@wixtious/shorts" target="_blank" rel="noopener">Shorts ↗</a>
+                <a class="chip-link" href="https://youtube.com/@wixtious/playlists" target="_blank" rel="noopener">Playlists ↗</a>
+              </div>
+            </article>
+
+            <article class="studio-card">
+              <div>
+                <div class="studio-kicker">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                  <span>GitHub • @wixtious</span>
+                </div>
+                <h3>Manim &amp; Code Lab</h3>
+                <p>Python mathematical animation scripts, Manim scene experiments, and web engineering built piece by piece—open to explore and learn from.</p>
+              </div>
+              <div class="chip-links">
+                <a class="chip-link" href="https://github.com/wixtious" target="_blank" rel="noopener">Profile ↗</a>
+                <a class="chip-link" href="https://github.com/wixtious?tab=repositories" target="_blank" rel="noopener">Repositories ↗</a>
+                <a class="chip-link" href="https://patreon.com/wixtious" target="_blank" rel="noopener">Support on Patreon ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================================================
+           PAGE 4: CHESS (LIVE LICHESS + LIVE CHESS.COM)
+           ============================================================ -->
+      <div class="page-view" id="view-chess" data-view="chess" data-title="Chess">
+        <div class="page-crumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Chess</span>
+        </div>
+        <section class="section">
+          <div class="section-head">
+            <h2>Live Chess Profiles</h2>
+            <button class="chip-link" id="chess-refresh-btn" type="button">↻ Refresh Live Ratings</button>
+          </div>
+
+          <div class="chess-stack">
+            <!-- Lichess Panel -->
+            <div class="chess-panel">
+              <div class="chess-top">
+                <div class="chess-identity">
+                  <span class="chess-platform-name">Lichess (Wixtious)</span>
+                  <span class="status-pill" id="lichess-status-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="lichess-status-text">Snapshot</span>
+                  </span>
+                </div>
+                <a class="chip-link" href="https://lichess.org/@/Wixtious" target="_blank" rel="noopener">Challenge on Lichess ↗</a>
+              </div>
+
+              <div class="ratings-grid">
+                <div class="rating-card">
+                  <div class="rating-label">Classical</div>
+                  <div class="rating-value" id="li-rating-classical">1656</div>
+                  <div class="rating-sub" id="li-games-classical">Long games</div>
+                </div>
+                <div class="rating-card">
+                  <div class="rating-label">Rapid</div>
+                  <div class="rating-value" id="li-rating-rapid">1358</div>
+                  <div class="rating-sub" id="li-games-rapid">10+0 / 15+10</div>
+                </div>
+                <div class="rating-card">
+                  <div class="rating-label">Blitz</div>
+                  <div class="rating-value" id="li-rating-blitz">1208</div>
+                  <div class="rating-sub" id="li-games-blitz">3+2 / 5+0</div>
+                </div>
+                <div class="rating-card">
+                  <div class="rating-label">Puzzle</div>
+                  <div class="rating-value" id="li-rating-puzzle">1436</div>
+                  <div class="rating-sub" id="li-games-puzzle">Tactics training</div>
+                </div>
+              </div>
+
+              <div class="wdl-wrap">
+                <div class="wdl-head">
+                  <span class="wdl-total" id="li-total-games">254 total games</span>
+                  <div class="wdl-legend">
+                    <span><i class="wdl-dot wdl-seg-w"></i><strong id="li-wins">123</strong> Wins</span>
+                    <span><i class="wdl-dot wdl-seg-d"></i><strong id="li-draws">9</strong> Draws</span>
+                    <span><i class="wdl-dot wdl-seg-l"></i><strong id="li-losses">122</strong> Losses</span>
+                  </div>
+                </div>
+                <div class="wdl-bar" aria-label="Lichess win draw loss ratio">
+                  <div class="wdl-seg-w" id="li-bar-w" style="width: 48.4%;"></div>
+                  <div class="wdl-seg-d" id="li-bar-d" style="width: 3.6%;"></div>
+                  <div class="wdl-seg-l" id="li-bar-l" style="width: 48.0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chess.com Panel -->
+            <div class="chess-panel">
+              <div class="chess-top">
+                <div class="chess-identity">
+                  <span class="chess-platform-name">Chess.com (Wixtious)</span>
+                  <span class="status-pill" id="chesscom-status-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="chesscom-status-text">Connecting...</span>
+                  </span>
+                </div>
+                <a class="chip-link" href="https://chess.com/member/wixtious" target="_blank" rel="noopener">Open Chess.com ↗</a>
+              </div>
+
+              <div class="ratings-grid">
+                <div class="rating-card">
+                  <div class="rating-label">Rapid</div>
+                  <div class="rating-value" id="cc-rating-rapid">—</div>
+                  <div class="rating-sub" id="cc-best-rapid">Live API</div>
+                </div>
+                <div class="rating-card">
+                  <div class="rating-label">Blitz</div>
+                  <div class="rating-value" id="cc-rating-blitz">—</div>
+                  <div class="rating-sub" id="cc-best-blitz">Live API</div>
+                </div>
+                <div class="rating-card">
+                  <div class="rating-label">Bullet</div>
+                  <div class="rating-value" id="cc-rating-bullet">—</div>
+                  <div class="rating-sub" id="cc-best-bullet">Live API</div>
+                </div>
+                <div class="rating-card">
+                  <div class="rating-label">Puzzles</div>
+                  <div class="rating-value" id="cc-rating-tactics">—</div>
+                  <div class="rating-sub" id="cc-best-tactics">Peak rating</div>
+                </div>
+              </div>
+
+              <div class="wdl-wrap">
+                <div class="wdl-head">
+                  <span class="wdl-total" id="cc-total-games">Waiting for Chess.com stats...</span>
+                  <div class="wdl-legend">
+                    <span><i class="wdl-dot wdl-seg-w"></i><strong id="cc-wins">—</strong> Wins</span>
+                    <span><i class="wdl-dot wdl-seg-d"></i><strong id="cc-draws">—</strong> Draws</span>
+                    <span><i class="wdl-dot wdl-seg-l"></i><strong id="cc-losses">—</strong> Losses</span>
+                  </div>
+                </div>
+                <div class="wdl-bar" aria-label="Chess.com win draw loss ratio">
+                  <div class="wdl-seg-w" id="cc-bar-w" style="width: 0%;"></div>
+                  <div class="wdl-seg-d" id="cc-bar-d" style="width: 0%;"></div>
+                  <div class="wdl-seg-l" id="cc-bar-l" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================================================
+           PAGE 5: NOTES & ESSAYS
+           ============================================================ -->
+      <div class="page-view" id="view-notes" data-view="notes" data-title="Notes & Essays">
+        <div class="page-crumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Notes &amp; Essays</span>
+        </div>
+        <section class="section">
+          <div class="section-head">
+            <h2>Notes &amp; Explorations</h2>
+            <span class="section-sub">Concise thoughts across disciplines</span>
+          </div>
+          <div class="notes-list">
+            <article class="note-article">
+              <span class="note-tag">Mathematics</span>
+              <h3>Gabriel's Horn &amp; Finite Volume</h3>
+              <p>Take the curve y = 1/x for x ≥ 1 and revolve it around the x-axis. You get an infinitely long trumpet called Gabriel's Horn (Torricelli's trumpet).</p>
+              <div class="modal-formula">V = π ∫₁^∞ (1/x)² dx = π &nbsp;|&nbsp; A = 2π ∫₁^∞ (1/x) √(1 + 1/x⁴) dx = ∞</div>
+              <p>Its volume converges cleanly to π cubic units, yet its surface area diverges to infinity. Visually, 1/x² shrinks fast enough to bound the interior volume, while 1/x decays like the harmonic series—just too slowly to keep the boundary finite.</p>
+            </article>
+
+            <article class="note-article">
+              <span class="note-tag">Physics</span>
+              <h3>Gravity as Curved Geometry</h3>
+              <p>In Newtonian physics, gravity is an invisible force acting instantaneously across empty space. Einstein's General Relativity replaces that picture with geometry: mass-energy shapes spacetime itself.</p>
+              <div class="modal-formula">G_μν = (8πG / c⁴) T_μν</div>
+              <p>A planet orbiting a star or an apple falling toward Earth is simply moving along the straightest possible path—a geodesic—through curved four-dimensional spacetime.</p>
+            </article>
+
+            <article class="note-article">
+              <span class="note-tag">Philosophy &amp; Chess</span>
+              <h3>First-Principles Calculation</h3>
+              <p>Reasoning by analogy lets you borrow heuristics quickly, while reasoning from first principles forces you to verify the underlying axioms yourself.</p>
+              <p>In theoretical physics, that means checking conservation laws and symmetries before trusting an intuition. Over a chessboard, it means calculating concrete variations instead of blindly playing a familiar opening move when the position's structure has changed.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================================================
+           PAGE 6: CONNECT (ALL 14 IN EXACT ORIGINAL ORDER)
+           ============================================================ -->
+      <div class="page-view" id="view-connect" data-view="connect" data-title="Connect">
+        <div class="page-crumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Connect</span>
+        </div>
+        <section class="section">
+          <div class="section-head">
+            <h2>Connect with <span class="handle">Wixtious</span></h2>
+            <span class="section-sub">14 platforms</span>
+          </div>
+          <div class="links" id="social-links-source">
+            <a class="btn" href="https://youtube.com/@wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.47a2.75 2.75 0 0 0-1.94 1.94A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.47 7.64.47 7.64.47s5.93 0 7.64-.47a2.75 2.75 0 0 0 1.94-1.94A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.14V8.86L15.45 12 10 15.14Z"/></svg>
+              <span>YouTube</span>
+            </a>
+
+            <a class="btn" href="https://instagram.com/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+              <span>Instagram</span>
+            </a>
+
+            <a class="btn" href="https://facebook.com/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.72 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+              <span>Facebook</span>
+            </a>
+
+            <a class="btn" href="https://linkedin.com/company/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.5 10.5H6V18h2.5v-7.5ZM7.25 6.2a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9ZM18 13.4c0-2.3-1.2-3.4-2.9-3.4-1.3 0-2 .7-2.3 1.3v-1.1H10.4V18h2.4v-4.1c0-1.1.2-2.1 1.5-2.1 1.3 0 1.3 1.2 1.3 2.2V18H18v-4.6Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a class="btn" href="https://x.com/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 3H21l-6.56 7.5L22.15 21h-6.03l-4.72-6.17L6 21H3.24l7.01-8.01L2.85 3h6.18l4.27 5.64L18.24 3Zm-.97 16.17h1.53L7.86 4.74H6.22l11.05 14.43Z"/></svg>
+              <span>X (Twitter)</span>
+            </a>
+
+            <a class="btn" href="https://bsky.app/profile/wixtious.bsky.social" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.4-2.7-4.5-6.6-7.6-7.8C2.2 2.2 2 4.1 2 5.4c0 1.2.4 5.7 2.5 7.4 1.6 1.3 3.9 1.6 5.6 1.2-2.6.5-4.9 1.9-2.8 5.2 2.5 3.9 4.3-.4 4.7-1.9.4 1.5 2.2 5.8 4.7 1.9 2.1-3.3-.2-4.7-2.8-5.2 1.7.4 4 .1 5.6-1.2C21.6 11.1 22 6.6 22 5.4c0-1.3-.2-3.2-2.4-2.4-3.1 1.2-6.2 5.1-7.6 7.8Z"/></svg>
+              <span>Bluesky</span>
+            </a>
+
+            <a class="btn" href="https://patreon.com/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="14.5" cy="9.5" r="5.5"/><rect x="4" y="4" width="3" height="16" rx="1"/></svg>
+              <span>Patreon</span>
+            </a>
+
+            <a class="btn" href="https://chess.com/member/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3c0 1.06.55 2 1.38 2.52L9.2 13.5H8a1 1 0 0 0 0 2h.6l-.8 3H7a1 1 0 0 0 0 2h10a1 1 0 0 0 0-2h-.8l-.8-3H16a1 1 0 0 0 0-2h-1.2l-1.18-4.98A3 3 0 0 0 15 6a3 3 0 0 0-3-3Z"/></svg>
+              <span>Chess.com</span>
+            </a>
+
+            <a class="btn" href="https://lichess.org/@/Wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5c-3.8-.8-7.7.6-10.3 3.7C5.8 12.1 5.6 16.4 7.7 19.5c2.7 1.2 6.1.9 8.6-1 2.4-1.8 3.4-5.1 2.2-8.2l-4.2 2.4-.8-1.8 5-5.4Z"/></svg>
+              <span>Lichess</span>
+            </a>
+
+            <a class="btn" href="https://github.com/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              <span>GitHub</span>
+            </a>
+
+            <a class="btn" href="https://linktr.ee/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7"/><path d="M7 6l5 4 5-4"/><path d="M5 12h14"/><path d="M8.5 16.5L12 13l3.5 3.5"/><path d="M12 16v5"/></svg>
+              <span>Linktree</span>
+            </a>
+
+            <a class="btn" href="https://snapchat.com/add/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-2.9 0-4.6 1.9-4.6 5.1v1.7c-.6-.2-1.3.1-1.3.7 0 .5.6.9 1.2 1.1-.4 1.5-1.5 2.7-3.3 3.3-.4.1-.4.6 0 .8 1 .4 2 .5 2.7 1.3.4.5.9 1 1.8.8.8-.2 1.9-.4 3.5-.4s2.7.2 3.5.4c.9.2 1.4-.3 1.8-.8.7-.8 1.7-.9 2.7-1.3.4-.2.4-.7 0-.8-1.8-.6-2.9-1.8-3.3-3.3.6-.2 1.2-.6 1.2-1.1 0-.6-.7-.9-1.3-.7V8.6c0-3.2-1.7-5.1-4.6-5.1Z"/></svg>
+              <span>Snapchat</span>
+            </a>
+
+            <a class="btn" href="https://twitch.tv/wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3 3 6.5V19h4.5v2.5L10 19h3.5l6.5-6.5V3H4.5ZM18 11.7 15.2 14.5H11l-2.5 2.5v-2.5H5.5V5H18v6.7Zm-4.5-4.2v4h-1.8v-4h1.8Zm-4.2 0v4H7.5v-4h1.8Z"/></svg>
+              <span>Twitch</span>
+            </a>
+
+            <a class="btn" href="https://tiktok.com/@wixtious" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.2 3h-3v11.6a2.6 2.6 0 1 1-1.8-2.5V9a5.6 5.6 0 1 0 4.8 5.5V8.6a7.2 7.2 0 0 0 4.2 1.3V7a4.3 4.3 0 0 1-2.8-1.2Z"/></svg>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <p>© 2026 Brabam Partap Sawal. Built piece by piece.</p>
+      </footer>
+    </main>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     /* ============================================================
-       Animated mathematical grid background
-       - Two drifting grid layers (parallax depth)
-       - Pulsing glow nodes locked to grid intersections
-       - Floating math symbols drifting upward
-       - Subtle mouse parallax + readability vignette
-       - Honors prefers-reduced-motion; pauses in hidden tabs
+       0. Keyboard-only focus rings (prevents focus square on mobile tap)
+       ============================================================ */
+    (function () {
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') document.body.classList.add('keyboard-nav');
+      });
+      document.addEventListener('pointerdown', function () {
+        document.body.classList.remove('keyboard-nav');
+      });
+    })();
+
+    /* ============================================================
+       1. Animated mathematical grid background (with pause toggle)
        ============================================================ */
     (function () {
       var canvas = document.getElementById('math-grid-bg');
@@ -227,14 +1911,12 @@
       var ctx = canvas.getContext('2d');
       var reduceMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var userPaused = false;
 
       var w = 0, h = 0, dpr = 1;
       var raf = null, last = 0, t = 0;
-
-      /* --- Mouse parallax (smoothed) --- */
       var mx = 0.5, my = 0.5, cmx = 0.5, cmy = 0.5;
 
-      /* --- Floating math symbols --- */
       var SYMBOLS = ['π', '∑', '∫', '∞', '√', 'φ', 'λ', 'ψ', 'Δ', '∂', 'θ', 'ω',
                      'α', 'β', 'γ', '∇', '≈', '≠', '±', 'ℏ', 'μ', 'Ω', 'e', 'i'];
       var floats = [];
@@ -256,8 +1938,6 @@
         }
       }
 
-      /* --- Deterministic hash so glow nodes stay glued to
-             their grid intersections as the grid drifts --- */
       function hash(i, j) {
         var n = (i * 374761393 + j * 668265263) | 0;
         n = ((n ^ (n >> 13)) * 1274126177) | 0;
@@ -296,12 +1976,10 @@
             var y = j * spacing + oy;
             var pulse = 0.55 + 0.45 * Math.sin(time * 1.6 + r * 40);
             var a = (0.12 + 0.32 * (r - 0.93) / 0.07) * pulse;
-            /* soft glow halo */
             ctx.fillStyle = 'rgba(96,165,250,' + (a * 0.26).toFixed(3) + ')';
             ctx.beginPath();
             ctx.arc(x, y, 7, 0, Math.PI * 2);
             ctx.fill();
-            /* bright core */
             ctx.fillStyle = 'rgba(147,197,253,' + a.toFixed(3) + ')';
             ctx.beginPath();
             ctx.arc(x, y, 1.8, 0, Math.PI * 2);
@@ -343,27 +2021,18 @@
 
       function drawFrame(dt) {
         t += dt;
-        /* smooth mouse follow */
         cmx += (mx - cmx) * 0.06;
         cmy += (my - cmy) * 0.06;
         var px = (cmx - 0.5) * 26;
         var py = (cmy - 0.5) * 26;
 
         ctx.clearRect(0, 0, w, h);
-
-        /* far grid layer (slow drift, deeper parallax) */
         drawGrid(t * 2.2 + px * 0.5, t * 1.4 + py * 0.5, 110, 'rgba(59,130,246,0.05)');
-
-        /* near grid layer + pulsing glow nodes */
         var ox = t * 5 + px;
         var oy = t * 3.2 + py;
         drawGrid(ox, oy, 55, 'rgba(59,130,246,0.085)');
         drawNodes(ox, oy, 55, t);
-
-        /* darken the center so text stays readable */
         drawVignette();
-
-        /* floating math symbols on top */
         drawFloats(dt);
       }
 
@@ -376,7 +2045,7 @@
       }
 
       function start() {
-        if (raf === null && !reduceMotion) {
+        if (raf === null && !reduceMotion && !userPaused) {
           last = 0;
           raf = requestAnimationFrame(loop);
         }
@@ -409,7 +2078,6 @@
         }, { passive: true });
       }
 
-      /* pause animation when the tab is hidden */
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
           stop();
@@ -418,8 +2086,355 @@
         }
       });
 
+      var gridBtn = document.getElementById('grid-toggle-btn');
+      var gridLabel = document.getElementById('grid-toggle-label');
+      if (gridBtn) {
+        if (reduceMotion) {
+          userPaused = true;
+          gridBtn.setAttribute('aria-pressed', 'true');
+          if (gridLabel) gridLabel.textContent = 'Grid: Static';
+        }
+        gridBtn.addEventListener('click', function () {
+          userPaused = !userPaused;
+          gridBtn.setAttribute('aria-pressed', String(userPaused));
+          if (userPaused) {
+            stop();
+            if (gridLabel) gridLabel.textContent = 'Grid: Off';
+          } else {
+            if (gridLabel) gridLabel.textContent = 'Grid: On';
+            if (reduceMotion) {
+              drawFrame(0.05);
+            } else {
+              start();
+            }
+          }
+        });
+      }
+
       resize();
       start();
+    })();
+
+    /* ============================================================
+       2. Single-Page Multi-View Router + Left Drawer Controls
+       ============================================================ */
+    (function () {
+      var drawer = document.getElementById('left-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+      var openBtn = document.getElementById('drawer-open-btn');
+      var closeBtn = document.getElementById('drawer-close-btn');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var mobilePageTag = document.getElementById('mobile-page-tag');
+
+      /* Clone the 14 social links into the Home page so both Home and Connect stay in sync */
+      var srcLinks = document.getElementById('social-links-source');
+      var homeMount = document.getElementById('home-links-mount');
+      if (srcLinks && homeMount) {
+        homeMount.innerHTML = srcLinks.innerHTML;
+      }
+
+      var views = Array.prototype.slice.call(document.querySelectorAll('.page-view[data-view]'));
+      var drawerLinks = Array.prototype.slice.call(document.querySelectorAll('.drawer-link[data-route]'));
+
+      function openDrawer() {
+        drawer.classList.add('is-open');
+        backdrop.classList.add('is-open');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        if (openBtn) {
+          openBtn.setAttribute('aria-expanded', 'false');
+          openBtn.blur();
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      if (collapseBtn) {
+        try {
+          if (localStorage.getItem('wixtious_sidebar_collapsed') === '1') {
+            document.body.classList.add('sidebar-collapsed');
+          }
+        } catch (e) {}
+        collapseBtn.addEventListener('click', function () {
+          var collapsed = document.body.classList.toggle('sidebar-collapsed');
+          try {
+            localStorage.setItem('wixtious_sidebar_collapsed', collapsed ? '1' : '0');
+          } catch (e) {}
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
+
+      var VALID_ROUTES = {
+        home: true,
+        explorations: true,
+        studio: true,
+        chess: true,
+        notes: true,
+        connect: true
+      };
+
+      function showView(route, pushHash) {
+        if (!VALID_ROUTES[route]) route = 'home';
+
+        views.forEach(function (v) {
+          var match = v.getAttribute('data-view') === route;
+          v.classList.toggle('is-active', match);
+          if (match && mobilePageTag) {
+            mobilePageTag.textContent = v.getAttribute('data-title') || route;
+          }
+        });
+
+        drawerLinks.forEach(function (l) {
+          l.classList.toggle('is-active', l.getAttribute('data-route') === route);
+        });
+
+        if (pushHash) {
+          var targetHash = '#' + route;
+          if (window.location.hash !== targetHash && window.history && window.history.pushState) {
+            window.history.pushState(null, '', targetHash);
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        closeDrawer();
+      }
+
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest ? e.target.closest('[data-route]') : null;
+        if (!el) return;
+        e.preventDefault();
+        var route = el.getAttribute('data-route');
+        showView(route, true);
+      });
+
+      window.addEventListener('hashchange', function () {
+        var h = (window.location.hash || '#home').replace('#', '');
+        showView(h, false);
+      });
+
+      var initial = (window.location.hash || '#home').replace('#', '');
+      showView(initial, false);
+    })();
+
+    /* ============================================================
+       3. Live Lichess + Chess.com Stats
+       ============================================================ */
+    (function () {
+      var liRatings = { classical: 1656, rapid: 1358, blitz: 1208 };
+      var ccRatings = { rapid: null, blitz: null };
+
+      function updateHomeChessSummary() {
+        var el = document.getElementById('home-chess-preview');
+        if (!el) return;
+        var parts = [];
+        if (liRatings.classical) parts.push('Lichess ' + liRatings.classical);
+        if (ccRatings.rapid) parts.push('Chess.com ' + ccRatings.rapid);
+        if (parts.length) {
+          el.textContent = parts.join(' • ') + ' — live ratings & W/D/L record.';
+        }
+      }
+
+      function applyLichess(data) {
+        var perfs = data.perfs || {};
+        var count = data.count || {};
+
+        function setPerf(key, valId, subId, defaultLabel) {
+          var p = perfs[key];
+          if (!p || typeof p.rating !== 'number') return;
+          var valEl = document.getElementById(valId);
+          var subEl = document.getElementById(subId);
+          if (valEl) valEl.textContent = p.rating + (p.prov ? '?' : '');
+          if (subEl && typeof p.games === 'number') {
+            subEl.textContent = p.games + ' ' + (key === 'puzzle' ? 'puzzles' : 'games');
+          } else if (subEl) {
+            subEl.textContent = defaultLabel;
+          }
+        }
+
+        setPerf('classical', 'li-rating-classical', 'li-games-classical', 'Long games');
+        setPerf('rapid', 'li-rating-rapid', 'li-games-rapid', '10+0 / 15+10');
+        setPerf('blitz', 'li-rating-blitz', 'li-games-blitz', '3+2 / 5+0');
+        setPerf('puzzle', 'li-rating-puzzle', 'li-games-puzzle', 'Tactics training');
+
+        if (perfs.classical && typeof perfs.classical.rating === 'number') {
+          liRatings.classical = perfs.classical.rating;
+          var badge = document.getElementById('drawer-chess-badge');
+          if (badge) badge.textContent = String(perfs.classical.rating);
+        }
+
+        var w = count.win || 0;
+        var d = count.draw || 0;
+        var l = count.loss || 0;
+        var total = count.all || (w + d + l);
+        if (total > 0) {
+          document.getElementById('li-total-games').textContent = total + ' total games';
+          document.getElementById('li-wins').textContent = w;
+          document.getElementById('li-draws').textContent = d;
+          document.getElementById('li-losses').textContent = l;
+          document.getElementById('li-bar-w').style.width = ((w / total) * 100).toFixed(1) + '%';
+          document.getElementById('li-bar-d').style.width = ((d / total) * 100).toFixed(1) + '%';
+          document.getElementById('li-bar-l').style.width = ((l / total) * 100).toFixed(1) + '%';
+        }
+
+        var pill = document.getElementById('lichess-status-pill');
+        var text = document.getElementById('lichess-status-text');
+        if (pill) pill.classList.add('is-live');
+        if (text) text.textContent = 'Live via Lichess';
+        updateHomeChessSummary();
+      }
+
+      function applyChessCom(data) {
+        function setMode(obj, valId, subId, fallbackLabel) {
+          var valEl = document.getElementById(valId);
+          var subEl = document.getElementById(subId);
+          if (!obj || !obj.last || typeof obj.last.rating !== 'number') {
+            if (valEl) valEl.textContent = '—';
+            if (subEl) subEl.textContent = 'Unrated';
+            return;
+          }
+          if (valEl) valEl.textContent = obj.last.rating;
+          if (subEl) {
+            if (obj.best && typeof obj.best.rating === 'number') {
+              subEl.textContent = 'Best: ' + obj.best.rating;
+            } else {
+              subEl.textContent = fallbackLabel;
+            }
+          }
+        }
+
+        setMode(data.chess_rapid, 'cc-rating-rapid', 'cc-best-rapid', '10+0');
+        setMode(data.chess_blitz, 'cc-rating-blitz', 'cc-best-blitz', '3+2 / 5+0');
+        setMode(data.chess_bullet, 'cc-rating-bullet', 'cc-best-bullet', '1+0 / 2+1');
+
+        var tacVal = document.getElementById('cc-rating-tactics');
+        var tacSub = document.getElementById('cc-best-tactics');
+        if (data.tactics && data.tactics.highest && typeof data.tactics.highest.rating === 'number') {
+          if (tacVal) tacVal.textContent = data.tactics.highest.rating;
+          if (tacSub) tacSub.textContent = 'Highest puzzle';
+        } else if (data.chess_daily && data.chess_daily.last) {
+          if (tacVal) tacVal.textContent = data.chess_daily.last.rating;
+          if (tacSub) tacSub.textContent = 'Daily chess';
+        }
+
+        if (data.chess_rapid && data.chess_rapid.last) {
+          ccRatings.rapid = data.chess_rapid.last.rating;
+        } else if (data.chess_blitz && data.chess_blitz.last) {
+          ccRatings.rapid = data.chess_blitz.last.rating;
+        }
+
+        var w = 0, d = 0, l = 0;
+        ['chess_rapid', 'chess_blitz', 'chess_bullet', 'chess_daily'].forEach(function (k) {
+          var rec = data[k] && data[k].record;
+          if (rec) {
+            w += rec.win || 0;
+            d += rec.draw || 0;
+            l += rec.loss || 0;
+          }
+        });
+        var total = w + d + l;
+        if (total > 0) {
+          document.getElementById('cc-total-games').textContent = total + ' total rated games';
+          document.getElementById('cc-wins').textContent = w;
+          document.getElementById('cc-draws').textContent = d;
+          document.getElementById('cc-losses').textContent = l;
+          document.getElementById('cc-bar-w').style.width = ((w / total) * 100).toFixed(1) + '%';
+          document.getElementById('cc-bar-d').style.width = ((d / total) * 100).toFixed(1) + '%';
+          document.getElementById('cc-bar-l').style.width = ((l / total) * 100).toFixed(1) + '%';
+        } else {
+          document.getElementById('cc-total-games').textContent = 'No rated games recorded yet';
+          document.getElementById('cc-wins').textContent = '0';
+          document.getElementById('cc-draws').textContent = '0';
+          document.getElementById('cc-losses').textContent = '0';
+        }
+
+        var pill = document.getElementById('chesscom-status-pill');
+        var text = document.getElementById('chesscom-status-text');
+        if (pill) pill.classList.add('is-live');
+        if (text) text.textContent = 'Live via Chess.com';
+        updateHomeChessSummary();
+      }
+
+      function fetchAllChess() {
+        if (!window.fetch) return;
+        fetch('https://lichess.org/api/user/Wixtious')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d && d.perfs) applyLichess(d); })
+          .catch(function () {});
+
+        fetch('https://api.chess.com/pub/player/wixtious/stats')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d) {
+              applyChessCom(d);
+            } else {
+              var t = document.getElementById('chesscom-status-text');
+              if (t) t.textContent = 'Profile lookup failed';
+            }
+          })
+          .catch(function () {
+            var t = document.getElementById('chesscom-status-text');
+            if (t) t.textContent = 'Unavailable offline';
+          });
+      }
+
+      var refreshBtn = document.getElementById('chess-refresh-btn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', function () {
+          var ccText = document.getElementById('chesscom-status-text');
+          var liText = document.getElementById('lichess-status-text');
+          if (ccText) ccText.textContent = 'Refreshing...';
+          if (liText) liText.textContent = 'Refreshing...';
+          fetchAllChess();
+        });
+      }
+
+      fetchAllChess();
+    })();
+
+    /* ============================================================
+       4. Share / Copy URL Toast
+       ============================================================ */
+    (function () {
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      var sBtn = document.getElementById('sidebar-share-btn');
+      if (sBtn) {
+        sBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          if (navigator.share) {
+            navigator.share({ title: 'Wixtious — Brabam Partap Sawal', url: url }).catch(function () {});
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              showToast('Link copied to clipboard');
+            }).catch(function () {
+              showToast(url);
+            });
+          } else {
+            showToast(url);
+          }
+        });
+      }
     })();
   </script>
 </body>
