@@ -1,9 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     WIXTIOUS — Brabam Partap Sawal
+     https://wixtious.github.io/
+     Physics • Mathematics • Philosophy • Chess
+
+     This sitemap tells search engines (Google, Bing) and AI
+     crawlers which pages exist on this site, when they were
+     last updated, and how important they are.
+     ============================================================ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Homepage -->
   <url>
+    <!-- The full URL of the page -->
     <loc>https://wixtious.github.io/</loc>
-    <lastmod>2026-12-07</lastmod>
+
+    <!-- Last time this page was meaningfully updated -->
+    <lastmod>2026-12-11</lastmod>
+
+    <!-- How often the page content changes -->
     <changefreq>weekly</changefreq>
+
+    <!-- Importance relative to other pages (1.0 = highest) -->
     <priority>1.0</priority>
   </url>
+
+  <!-- ============================================================
+       When you add new pages later (e.g. /physics, /math),
+       copy the block above and change the <loc> URL, like:
+
+       <url>
+         <loc>https://wixtious.github.io/physics</loc>
+         <lastmod>2026-12-11</lastmod>
+         <changefreq>monthly</changefreq>
+         <priority>0.8</priority>
+       </url>
+       ============================================================ -->
+
 </urlset>
